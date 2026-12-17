@@ -1,0 +1,6 @@
+-keep class com.shechat.app.** { *; }
+-keep class org.torproject.** { *; }
+-keep class net.freehaven.tor.** { *; }
+-keep class com.google.zxing.** { *; }
+-dontwarn javax.naming.**
+-dontwarn java.awt.**

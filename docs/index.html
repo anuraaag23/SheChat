@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SheChat — Encrypted Peer-to-Peer Mesh Messenger</title>
+  <meta name="description" content="Open-source cross-platform encrypted messenger with offline Bluetooth LE mesh, Noise E2EE, Tor onion routing, 346-relay Nostr Geohash, Blossom media, and Cashu eCash." />
+  <link rel="icon" type="image/png" href="./assets/shechat_logo.png" />
+  <style>
+    :root {
+      --bg: #f2f2f7;
+      --card: rgba(255, 255, 255, 0.78);
+      --card-solid: #ffffff;
+      --text: #0f0d12;
+      --muted: rgba(60, 60, 67, 0.76);
+      --blue: #007aff;
+      --blue-top: #2b93ff;
+      --green: #34c759;
+      --orange: #ff9500;
+      --indigo: #5856d6;
+      --border: rgba(255, 255, 255, 0.85);
+      --shadow: 0 18px 48px rgba(15, 23, 42, 0.10);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Inter, sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(90, 150, 255, 0.24), transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(255, 140, 190, 0.18), transparent 38%),
+        radial-gradient(circle at 70% 85%, rgba(100, 230, 200, 0.20), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--card);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.08);
+      position: sticky;
+      top: 14px;
+      z-index: 10;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 17px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .brand img {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: #0f0d12;
+      object-fit: cover;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 14px;
+      text-decoration: none;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      color: #fff;
+      background: linear-gradient(180deg, var(--blue-top), var(--blue));
+      box-shadow: 0 8px 20px rgba(0, 122, 255, 0.28);
+    }
+    .btn-chai {
+      color: #fff;
+      background: linear-gradient(180deg, #ffaa2b, #e67e00);
+      box-shadow: 0 8px 20px rgba(255, 149, 0, 0.28);
+    }
+    .btn-glass {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(60, 60, 67, 0.12);
+    }
+    .hero {
+      text-align: center;
+      padding: 54px 12px 36px;
+    }
+    .hero-logo {
+      width: 96px;
+      height: 96px;
+      border-radius: 24px;
+      background: #0f0d12;
+      box-shadow: 0 16px 36px rgba(15, 13, 18, 0.24);
+      margin-bottom: 20px;
+      object-fit: cover;
+    }
+    .pill {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(0, 122, 255, 0.10);
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(34px, 6vw, 52px);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      max-width: 680px;
+      margin: 0 auto 28px;
+      font-size: 18px;
+      color: var(--muted);
+    }
+    .cta-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .cta-row .btn {
+      padding: 13px 24px;
+      font-size: 15px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 28px;
+    }
+    .card {
+      background: var(--card-solid);
+      border-radius: 24px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+    }
+    .card p {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .t-blue { background: rgba(0, 122, 255, 0.12); color: var(--blue); }
+    .t-green { background: rgba(52, 199, 89, 0.14); color: #1f8a3c; }
+    .t-indigo { background: rgba(88, 86, 214, 0.12); color: var(--indigo); }
+    .t-orange { background: rgba(255, 149, 0, 0.14); color: #b86500; }
+    .support-banner {
+      margin-top: 28px;
+      padding: 28px;
+      border-radius: 26px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(255, 245, 232, 0.94));
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .support-banner h2 { margin: 0 0 6px; font-size: 22px; }
+    .support-banner p { margin: 0; color: var(--muted); max-width: 560px; }
+    footer {
+      margin-top: 40px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+    footer a { color: var(--blue); text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="nav">
+      <a class="brand" href="#top">
+        <img src="./assets/shechat_logo.png" alt="SheChat logo" />
+        <span>SheChat</span>
+      </a>
+      <nav class="nav-links">
+        <a class="btn btn-glass" href="https://github.com/anuraaag23/SheChat" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-chai" href="https://www.buymeachai.in/ryper" target="_blank" rel="noopener">Buy Me a Chai ☕</a>
+      </nav>
+    </header>
+
+    <section class="hero" id="top">
+      <img class="hero-logo" src="./assets/shechat_logo.png" alt="SheChat App Icon" />
+      <div class="pill">Open Source · MIT License · Zero Servers</div>
+      <h1>Private Mesh &amp; Global Encrypted Chat</h1>
+      <p class="subtitle">
+        SheChat works offline over multi-hop Bluetooth Low Energy with Noise E2EE, and bridges globally over Tor + 346 Nostr Geohash relays, encrypted Blossom media, and Cashu eCash.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/anuraaag23/SheChat" target="_blank" rel="noopener">View Source on GitHub</a>
+        <a class="btn btn-chai" href="https://www.buymeachai.in/ryper" target="_blank" rel="noopener">Buy Me a Chai ☕</a>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <span class="tag t-blue">Offline Mesh</span>
+        <h3>Multi-Hop BLE + Courier</h3>
+        <p>Dual-role GATT Central &amp; Peripheral mesh with up to 7-hop routing, LRU deduplication, and Noise_X store-and-forward couriers when peers move out of range.</p>
+      </article>
+      <article class="card">
+        <span class="tag t-green">Cryptography</span>
+        <h3>Noise_XX &amp; Hardware Vault</h3>
+        <p>End-to-end encrypted sessions using X25519 + Ed25519 + ChaCha20-Poly1305, sealed in Android Keystore, Apple Keychain, or Windows DPAPI — plus Stealth Mode &amp; Panic Wipe.</p>
+      </article>
+      <article class="card">
+        <span class="tag t-indigo">Global Reach</span>
+        <h3>Nostr, Tor &amp; NIP-13 PoW</h3>
+        <p>NIP-17/59 gift-wrapped DMs and ephemeral Geohash rooms across 346 geographic relays, tunneled over Tor with Proof-of-Work spam filtering.</p>
+      </article>
+      <article class="card">
+        <span class="tag t-orange">Media &amp; eCash</span>
+        <h3>Blossom &amp; Cashu Wallet</h3>
+        <p>AES-256-GCM encrypted photos, voice notes, and files up to 10 MB via Blossom, plus built-in Cashu eCash (`cashuA`/`cashuB`) inline payments.</p>
+      </article>
+    </section>
+
+    <section class="support-banner">
+      <div>
+        <h2>Support SheChat Development</h2>
+        <p>SheChat is free, open source under the MIT License, and has no ads or tracking servers. If you enjoy using it, treat the creator to a cup of chai.</p>
+      </div>
+      <a class="btn btn-chai" href="https://www.buymeachai.in/ryper" target="_blank" rel="noopener">Buy Me a Chai ☕</a>
+    </section>
+
+    <footer>
+      Open source under the <a href="https://github.com/anuraaag23/SheChat/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a> ·
+      <a href="https://github.com/anuraaag23/SheChat" target="_blank" rel="noopener">anuraaag23/SheChat</a> ·
+      <a href="https://www.buymeachai.in/ryper" target="_blank" rel="noopener">buymeachai.in/ryper</a>
+    </footer>
+  </div>
+</body>
+</html>
